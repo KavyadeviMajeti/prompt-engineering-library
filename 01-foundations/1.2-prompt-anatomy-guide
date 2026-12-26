@@ -1,0 +1,528 @@
+# Prompt Anatomy – Understanding the Structure of a Prompt
+
+## 1. Introduction
+
+Before learning prompt engineering, it is important to understand three foundational terms:
+
+1. Prompting
+2. Prompt Design
+3. Prompt Engineering
+
+These concepts explain how humans communicate with AI models, how instructions are structured, and how prompts are improved to achieve better results.
+
+## 2. Understanding the Fundamentals
+
+### 2.1 What is a Prompt?
+
+A prompt is the input provided to an AI model to communicate a question, instruction, task, or information that the model should respond to.
+
+A prompt can be:
+- A simple question.
+- An instruction to perform a task.
+- A paragraph containing background information.
+- A combination of instructions, context, constraints, and examples.
+- An image, document, or other supported input in multimodal AI systems.
+
+**Example:**
+
+```text
+What is Java?
+```
+
+Here, the question "What is Java?" is the prompt provided to the AI model.
+
+### 2.2 What is Prompting?
+
+Prompting is the act of giving an input or instruction to an AI model to obtain a response or make it perform a task.
+
+It is the basic interaction process between a user and an AI model.
+
+**Example 1 – Asking a question**
+
+```text
+What is the difference between JDK, JRE, and JVM?
+```
+
+**Example 2 – Giving an instruction**
+
+```text
+Summarize the following paragraph into five bullet points.
+```
+
+**Example 3 – Providing information and requesting an action**
+
+```text
+I am learning Java and understand loops and arrays.
+
+Explain how ArrayList works and provide a simple example.
+```
+
+In all three cases, the user provides an input and the AI generates a response. This interaction is called prompting.
+
+**Key idea:** Prompting is the act of communicating with an AI model through inputs.
+
+### 2.3 What is Prompt Design?
+
+Prompt design is the process of planning and structuring a prompt so that it communicates the intended task clearly.
+
+It involves deciding:
+- What information should be provided?
+- What exactly should the AI do?
+- What background context is necessary?
+- What requirements should be followed?
+- What kind of output is expected?
+
+**Example – Poorly designed prompt**
+
+```text
+Teach me SQL.
+```
+
+The task is broad. The AI does not know the user's current knowledge, the topics to cover, or the expected explanation format.
+
+**Example – Better-designed prompt**
+
+```text
+I am a beginner learning SQL.
+
+Teach me SQL SELECT statements, including:
+- Basic SELECT syntax.
+- Selecting specific columns.
+- Filtering records using WHERE.
+- Sorting results using ORDER BY.
+
+Use simple examples and explain each query step by step.
+
+Present the explanation with headings and SQL code examples.
+```
+
+The second prompt is designed with a clearer objective, relevant context, specific requirements, and an expected output structure.
+
+**Key idea:** Prompt design is about deciding how to structure and communicate instructions effectively.
+
+### 2.4 What is Prompt Engineering?
+
+Prompt engineering is the systematic process of designing, testing, evaluating, and refining prompts to guide AI models towards desired outputs.
+
+It goes beyond simply writing a prompt.
+
+It involves:
+- Understanding the task and expected outcome.
+- Selecting appropriate prompt components and techniques.
+- Writing an initial prompt.
+- Testing it with an AI model.
+- Evaluating the generated response.
+- Identifying weaknesses or failures.
+- Refining the prompt.
+- Testing again to check whether the result improved.
+
+**Example – Prompt engineering in practice**
+
+Suppose you want an AI model to explain Java exception handling.
+
+**Step 1 – Initial prompt**
+
+```text
+Explain Java exception handling.
+```
+
+**Step 2 – Observe the response**
+
+The AI might provide a technically correct explanation, but it may use advanced terminology or skip practical examples.
+
+**Step 3 – Identify the problem**
+
+The response is not suitable for a beginner.
+
+**Step 4 – Improve the prompt**
+
+```text
+Act as a Java programming mentor.
+
+I am a beginner learning Java. I understand classes and objects,
+but I am new to exception handling.
+
+Explain Java exception handling using simple language.
+
+Cover try, catch, finally, throw, and throws.
+
+Include one practical code example and explain how the
+program executes step by step.
+
+Avoid advanced concepts that are not necessary for
+understanding the basics.
+```
+
+**Step 5 – Test and evaluate again**
+
+Compare the new response with the original one. Check whether it is easier to understand, more complete, and better suited to the intended audience.
+
+This complete process is an example of prompt engineering.
+
+### 2.5 Difference Between Prompting, Prompt Design, and Prompt Engineering
+
+| Concept | Meaning | Main focus |
+|---|---|---|
+| Prompting | Giving input to an AI model | Interaction |
+| Prompt Design | Planning and structuring the input | Structure and clarity |
+| Prompt Engineering | Designing, testing, evaluating, and improving prompts | Quality and effectiveness |
+
+**How they relate:**
+
+- Prompting is the basic act of communicating with an AI model.
+- Prompt design determines how the input should be structured.
+- Prompt engineering uses systematic experimentation and refinement to improve the results.
+
+These concepts are connected and often overlap in real-world applications.
+
+## 3. Introduction to Prompt Engineering
+
+Now that we understand prompting and prompt design, we can explore prompt engineering in more detail.
+
+### 3.1 Why is Prompt Engineering Needed?
+
+AI models can perform many different tasks, but the quality and usefulness of their responses depend partly on the information and instructions provided.
+
+Consider these two requests:
+
+**Request A**
+
+```text
+Explain databases.
+```
+
+**Request B**
+
+```text
+Act as a database instructor.
+
+I am a beginner learning database management systems.
+
+Explain relational databases, including tables, rows,
+columns, primary keys, and foreign keys.
+
+Use a simple student database example.
+
+Explain each concept in simple language and show how
+the tables are related.
+```
+
+Request B provides more useful guidance about the task and the expected response.
+
+Prompt engineering helps users:
+- Communicate their requirements clearly.
+- Provide relevant information to the model.
+- Guide the structure and scope of responses.
+- Reduce ambiguity and irrelevant output.
+- Improve consistency across repeated tasks.
+- Identify and address weaknesses in AI-generated responses.
+
+**Important:** Prompt engineering cannot guarantee factual correctness. Outputs still need to be checked, especially for technical, scientific, and high-stakes tasks.
+
+### 3.2 Goals of Prompt Engineering
+
+The main goals include:
+
+1. **Relevance:** Obtain responses that address the actual task.
+2. **Accuracy:** Encourage correct and verifiable information.
+3. **Clarity:** Make the output understandable.
+4. **Completeness:** Cover the required aspects of a task.
+5. **Consistency:** Produce outputs that follow expected requirements repeatedly.
+6. **Control:** Guide the response format, scope, and level of detail.
+7. **Efficiency:** Reduce unnecessary iterations and wasted effort.
+
+### 3.3 Prompt Engineering Workflow
+
+A practical prompt engineering workflow can be represented as follows:
+
+```text
+Understand the task
+       |
+       v
+Define the expected output
+       |
+       v
+Design the initial prompt
+       |
+       v
+Test the prompt with an AI model
+       |
+       v
+Evaluate the generated response
+       |
+       v
+Identify weaknesses
+       |
+       v
+Refine the prompt
+       |
+       v
+Test again
+       |
+       v
+Document the results
+```
+
+Prompt engineering is an iterative process. A prompt may need multiple improvements before it meets the requirements.
+
+## 4. Components of a Prompt (Prompt Anatomy)
+
+A well-designed prompt can contain several components. Not every prompt requires all of them.
+
+### 4.1 Role
+
+Defines the perspective or expertise the AI should adopt.
+
+**Example:**
+
+```text
+Act as an experienced Java developer who teaches programming to beginners.
+```
+
+**Purpose:**
+- Establishes a useful perspective.
+- Helps shape the explanation's style and depth.
+- Provides guidance about the expected expertise.
+
+### 4.2 Context
+
+Provides background information about the problem, audience, situation, or task.
+
+**Example:**
+
+```text
+I am a beginner learning Java. I understand classes and objects
+but have not studied JDBC.
+```
+
+**Purpose:**
+- Reduces ambiguity.
+- Helps the model select an appropriate level of explanation.
+- Provides information needed to understand the task.
+
+### 4.3 Task / Instruction
+
+Defines what the AI should perform.
+
+**Example:**
+
+```text
+Explain how JDBC connects a Java application to a MySQL database.
+```
+
+**Purpose:**
+- Communicates the expected action.
+- Keeps the response focused.
+- Clarifies the objective.
+
+### 4.4 Constraints
+
+Defines boundaries, requirements, and limitations.
+
+**Example:**
+
+```text
+Use beginner-friendly language.
+Do not introduce Spring Boot.
+Include one practical code example.
+```
+
+**Purpose:**
+- Limits irrelevant content.
+- Establishes expectations.
+- Helps control the scope of the response.
+
+### 4.5 Output Format
+
+Specifies how the response should be organized.
+
+**Example:**
+
+```text
+Present the explanation using headings, numbered steps,
+a code example, and expected output.
+```
+
+**Purpose:**
+- Improves readability.
+- Makes outputs easier to compare.
+- Supports consistent documentation and reuse.
+
+### 4.6 Examples / Reference Material
+
+Provides sample inputs, outputs, or information for the model to follow.
+
+**Example:**
+
+```text
+Input: 5 + 3
+Output: 8
+
+Now solve: 12 + 7
+```
+
+**Purpose:**
+- Demonstrates the expected pattern.
+- Helps communicate formatting and task requirements.
+- Is especially useful for example-based prompting.
+
+## 5. Complete Prompt Example
+
+Suppose your goal is to understand Java exception handling.
+
+**Prompt:**
+
+```text
+Act as an experienced Java developer and programming mentor.
+
+I am a beginner learning Java. I understand variables, loops,
+methods, and classes, but I am new to exception handling.
+
+Explain Java exception handling, covering:
+- Why exception handling is needed.
+- The difference between errors and exceptions.
+- try, catch, finally, throw, and throws.
+- Checked and unchecked exceptions.
+
+Use simple language and practical examples.
+
+Present the explanation in this order:
+1. Concept
+2. How it works step by step
+3. Code example
+4. Expected output
+5. Common beginner mistakes
+
+Do not assume I know advanced Java concepts.
+Explain unfamiliar terms when you introduce them.
+```
+
+### Breakdown
+
+| Component | Where it appears |
+|---|---|
+| Role | Experienced Java developer |
+| Context | Beginner's current knowledge |
+| Task | Explain exception handling |
+| Constraints | Simple language, no advanced assumptions |
+| Output format | Five ordered sections |
+| Examples | Practical code examples requested |
+
+## 6. Principles of Good Prompt Design
+
+| Principle | Explanation |
+|---|---|
+| Clarity | Communicate the task clearly. |
+| Specificity | Include relevant details. |
+| Context | Provide necessary background. |
+| Relevance | Avoid unrelated information. |
+| Constraints | Define requirements and boundaries. |
+| Structure | Organize instructions logically. |
+| Testability | Make the expected result assessable. |
+| Iteration | Refine prompts based on observed results. |
+
+## 7. Common Prompt-Writing Mistakes
+
+1. Vague instructions that do not communicate a clear objective.
+2. Missing context about the user or task.
+3. Asking for too many unrelated tasks in one prompt.
+4. Giving conflicting requirements.
+5. Not specifying important output expectations.
+6. Adding unnecessary instructions that make the prompt harder to follow.
+7. Assuming that a longer prompt will always produce a better response.
+8. Accepting AI-generated information without checking its accuracy.
+
+## 8. Reusable Prompt Template
+
+### General-Purpose Prompt Template
+
+**Role:**  
+[Who should the AI act as?]
+
+**Context:**  
+[What background information does it need?]
+
+**Task:**  
+[What should it do?]
+
+**Constraints:**  
+[What requirements or boundaries should it follow?]
+
+**Output Format:**  
+[How should the answer be presented?]
+
+**Quality Expectations:**  
+[What makes the result acceptable?]
+
+**Input:**  
+[The actual problem or information.]
+
+This is a reusable starting structure. The components should be adapted to the requirements of each task.
+
+## 9. Important Observations
+
+- Prompting is the act of communicating with an AI model.
+- Prompt design focuses on structuring the input effectively.
+- Prompt engineering involves designing, testing, evaluating, and refining prompts.
+- Not every prompt requires all six components.
+- A simple question can be answered effectively with a simple prompt.
+- Additional context is useful only when it is relevant.
+- A role does not guarantee correctness or actual professional expertise.
+- Examples are useful when the desired response pattern is difficult to describe.
+- Prompt quality should be evaluated through actual results, not just how impressive the prompt looks.
+
+## 10. Practical Exercise
+
+### Exercise 1 – Basic Prompting
+
+Choose a topic you know, such as Java exception handling.
+
+Write a simple prompt:
+
+```text
+Explain Java exception handling in one sentence.
+```
+
+Observe the response.
+
+### Exercise 2 – Prompt Design
+
+Create a structured prompt for the same topic using:
+- Role
+- Context
+- Task
+- Constraints
+- Output format
+
+Observe how the additional instructions affect the response.
+
+### Exercise 3 – Prompt Engineering
+
+1. Start with your structured prompt.
+2. Run it using an AI model.
+3. Evaluate the response.
+4. Identify at least two weaknesses.
+5. Improve the prompt to address those weaknesses.
+6. Run the improved prompt again.
+7. Compare the results.
+
+### Evaluation Criteria
+
+Rate each response from 1 to 5.
+
+| Criterion | What to evaluate |
+|---|---|
+| Relevance | Does it address the requested task? |
+| Accuracy | Is the information correct? |
+| Completeness | Does it cover the requirements? |
+| Clarity | Is it easy to understand? |
+| Instruction adherence | Does it follow the prompt? |
+| Usefulness | Does it achieve the intended purpose? |
+
+Record your observations in the `08-experiments/` directory.
+
+## 11. Key Takeaway
+
+Prompting is how we communicate with an AI model. Prompt design is how we structure that communication. Prompt engineering is the systematic process of designing, testing, evaluating, and refining prompts to improve the usefulness and quality of AI-generated outputs.
+
+Understanding these foundations prepares us to study specific prompting techniques, experiment with different approaches, and build reliable, reusable prompts.
