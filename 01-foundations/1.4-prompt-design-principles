@@ -1,0 +1,664 @@
+# Prompt Design Principles
+
+## 1. Introduction
+
+Prompt design is not simply about writing longer instructions or adding more details to a prompt.
+
+It is about communicating a task to an AI model in a way that minimizes ambiguity, provides relevant information, establishes clear expectations, and guides the model towards the intended result.
+
+A well-designed prompt should help the model understand:
+
+- What needs to be done.
+- Why the task needs to be performed.
+- What information is available.
+- What requirements must be followed.
+- What the expected output should look like.
+
+To achieve this, several important principles should be considered while designing prompts.
+
+## 2. Core Principles of Prompt Design
+
+### 2.1 Clarity
+
+**Definition:**
+
+Clarity means expressing instructions in a way that is easy to understand and leaves little room for multiple interpretations.
+
+The model should be able to identify what action it needs to perform.
+
+**Poorly designed prompt:**
+
+```text
+Explain Java properly.
+```
+
+Problem:
+- What aspect of Java should be explained?
+- What does "properly" mean?
+- Is the user a beginner or an experienced developer?
+
+**Improved prompt:**
+
+```text
+Explain Java inheritance to a beginner.
+
+Cover the meaning of inheritance, why it is used,
+its syntax, and a simple practical example.
+```
+
+Why is the improved prompt better?
+
+It clearly communicates the topic, audience, and expected coverage.
+
+**Practical lesson:** Avoid vague words such as "properly", "nicely", "good", and "in detail" unless you explain what you mean by them.
+
+### 2.2 Specificity
+
+**Definition:**
+
+Specificity means providing sufficient details about the task so that the model can generate an output that matches the intended requirements.
+
+A prompt can be clear but still lack sufficient detail.
+
+**Example:**
+
+```text
+Write a Java program to manage student records.
+```
+
+This is understandable, but many details are missing:
+- What student information should be stored?
+- Should the program use arrays or a database?
+- Should it support adding, updating, and deleting records?
+- Should the program use a console interface or GUI?
+
+**Improved prompt:**
+
+```text
+Write a Java console application to manage student records.
+
+Each student should have:
+- Student ID
+- Name
+- Department
+- Marks
+
+Implement the following operations:
+1. Add a student.
+2. Display all students.
+3. Search for a student using ID.
+4. Update student marks.
+5. Delete a student.
+
+Use ArrayList for storing records.
+Explain the code step by step.
+```
+
+Why is the improved prompt better?
+
+It defines the expected features, data, implementation approach, and explanation requirements.
+
+**Practical lesson:** Include the details that materially affect the result. Do not add irrelevant details simply to make the prompt longer.
+
+### 2.3 Context
+
+**Definition:**
+
+Context is the background information supplied to an AI model to help it understand the situation, user, problem, or environment in which the task must be performed.
+
+The same instruction can produce different useful responses depending on the context.
+
+**Example A – Without context:**
+
+```text
+Explain database indexing.
+```
+
+**Example B – With context:**
+
+```text
+I am learning database management systems.
+I understand tables, primary keys, and SQL queries.
+
+Explain database indexing and why it improves
+query performance.
+
+Use a student database as an example.
+```
+
+Why is context important?
+
+Without context, the model must make assumptions about the user's knowledge and the intended application.
+
+Relevant context helps the model adapt its explanation to the situation.
+
+**Practical lesson:** Provide the background information that changes how the task should be performed.
+
+### 2.4 Relevance
+
+**Definition:**
+
+Relevance means including information that directly supports the task and avoiding unnecessary details that do not contribute to the expected result.
+
+More context does not always mean better context.
+
+**Example – Irrelevant context:**
+
+```text
+I am a computer science student.
+I use a Windows laptop.
+I am learning Java.
+I like watching programming videos.
+
+Explain SQL joins.
+```
+
+Some of this information does not affect the explanation of SQL joins.
+
+**Improved prompt:**
+
+```text
+I understand SQL tables and primary keys,
+but I am new to joins.
+
+Explain INNER JOIN and LEFT JOIN using
+two related tables with sample data.
+```
+
+Why is the improved prompt better?
+
+It includes the information relevant to the user's current knowledge and the task.
+
+**Practical lesson:** Before adding context, ask whether it helps the model understand or complete the task.
+
+### 2.5 Constraints
+
+**Definition:**
+
+Constraints are the boundaries, restrictions, or requirements that specify what the model should include, avoid, or follow while performing a task.
+
+Constraints help control the scope and behavior of the response.
+
+**Example – Without constraints:**
+
+```text
+Explain Java collections.
+```
+
+The model could provide a very broad explanation covering many collection types and implementation details.
+
+**Improved prompt:**
+
+```text
+Explain Java ArrayList.
+
+Constraints:
+- Assume I understand classes and objects.
+- Do not introduce advanced collection implementations.
+- Use Java code examples.
+- Keep the explanation focused on ArrayList operations.
+```
+
+Why are constraints important?
+
+They help prevent unnecessary information and keep the response within the intended scope.
+
+**Types of constraints:**
+
+1. Scope constraints – Define what topics should be covered.
+2. Length constraints – Specify the desired response length.
+3. Language constraints – Define the language or terminology level.
+4. Technical constraints – Specify technologies, tools, or versions.
+5. Content constraints – Define what should or should not be included.
+6. Formatting constraints – Specify presentation requirements.
+
+**Practical lesson:** Constraints should be specific, realistic, and compatible with the task.
+
+### 2.6 Structure
+
+**Definition:**
+
+Structure means organizing instructions and information logically so that the model can distinguish different parts of the request.
+
+A complex prompt should not present every requirement as one confusing paragraph.
+
+**Poorly structured prompt:**
+
+```text
+Act as a Java teacher and explain JDBC to me because
+I know Java basics but not database connectivity.
+Give examples and explain the code and also tell me
+the steps and common mistakes and keep it simple.
+```
+
+**Improved prompt:**
+
+```text
+Role:
+Act as an experienced Java instructor.
+
+Context:
+I know Java fundamentals but have not studied JDBC.
+
+Task:
+Explain how JDBC connects Java applications
+to a database.
+
+Requirements:
+- Explain the connection process.
+- Include a practical Java example.
+- Explain the code step by step.
+- Discuss common mistakes.
+
+Output Format:
+1. Introduction
+2. Working process
+3. Code example
+4. Explanation
+5. Common mistakes
+```
+
+Why is structure important?
+
+It separates the role, context, task, requirements, and output expectations.
+
+This makes the prompt easier to read, modify, maintain, and reuse.
+
+**Practical lesson:** Organize complex prompts into meaningful sections instead of mixing all instructions together.
+
+### 2.7 Testability
+
+**Definition:**
+
+Testability means designing a prompt so that its generated response can be evaluated against clear expectations.
+
+A prompt should make it possible to determine whether the model successfully completed the task.
+
+**Example – Difficult to evaluate:**
+
+```text
+Explain Java exception handling very well.
+```
+
+The phrase "very well" does not establish measurable expectations.
+
+**Improved prompt:**
+
+```text
+Explain Java exception handling.
+
+Your explanation must:
+- Define exceptions.
+- Explain try, catch, and finally.
+- Include one executable Java program.
+- Show the expected output.
+- Explain the execution flow.
+
+Do not skip any of these requirements.
+```
+
+Now the response can be checked against specific requirements.
+
+**Possible evaluation questions:**
+
+- Did the response define exceptions?
+- Did it explain all requested keywords?
+- Was the code syntactically correct?
+- Did the expected output match the program?
+- Did the explanation cover the execution flow?
+
+**Practical lesson:** Define what a successful response should contain so that you can evaluate it objectively.
+
+### 2.8 Iteration
+
+**Definition:**
+
+Iteration is the process of repeatedly testing and refining a prompt based on the quality of the responses generated by the model.
+
+The first prompt does not always produce the desired result.
+
+Instead of accepting an unsatisfactory response, identify the problem and modify the relevant instructions.
+
+**Example:**
+
+Initial prompt:
+
+```text
+Explain SQL joins.
+```
+
+Problem identified:
+
+The response explains the definitions but does not demonstrate how joins work with actual records.
+
+First refinement:
+
+```text
+Explain SQL joins using two sample tables.
+Show the records before and after applying each join.
+```
+
+Problem identified:
+
+The response shows the result but does not explain how matching records are selected.
+
+Second refinement:
+
+```text
+Also explain how the database matches rows using
+the join condition.
+
+Show the matching process step by step.
+```
+
+The prompt becomes more specific based on the observed weaknesses.
+
+**Practical lesson:** Prompt engineering is an iterative process. Test, observe, identify weaknesses, refine, and test again.
+
+## 3. Additional Important Design Principles
+
+### 3.1 Define the Expected Outcome
+
+Before writing a prompt, identify what a successful result should look like.
+
+For example, there is a difference between asking:
+
+```text
+Explain SQL joins.
+```
+
+and asking:
+
+```text
+Help me understand how SQL joins work by demonstrating
+how two related tables are combined using sample records.
+```
+
+The second request communicates the intended learning outcome more clearly.
+
+### 3.2 Avoid Ambiguity
+
+Ambiguity occurs when an instruction can be interpreted in multiple ways.
+
+Example:
+
+```text
+Make the report short.
+```
+
+How short should it be?
+
+A better instruction is:
+
+```text
+Summarize the report in approximately 150 words.
+```
+
+Whenever possible, replace subjective or unclear requirements with specific expectations.
+
+### 3.3 Avoid Conflicting Instructions
+
+Conflicting instructions occur when two or more requirements cannot reasonably be satisfied together.
+
+Example:
+
+```text
+Explain database normalization in complete detail.
+
+Keep the entire explanation within 30 words.
+```
+
+The request for complete detail conflicts with the strict word limit.
+
+A better prompt would prioritize the requirements:
+
+```text
+Explain database normalization in approximately 30 words.
+Give a concise overview of its purpose and mention
+that a detailed explanation will follow separately.
+```
+
+**Practical lesson:** Check whether all instructions can be satisfied together.
+
+### 3.4 Prioritize Important Information
+
+A prompt may contain many requirements. Important instructions should be easy to identify.
+
+For example:
+
+```text
+Task:
+Review the following Java code for bugs.
+
+Priority:
+Correctness is more important than code brevity.
+
+Requirements:
+- Identify logical errors.
+- Explain why each error occurs.
+- Suggest corrected code.
+```
+
+This communicates which quality matters most when requirements compete.
+
+### 3.5 Make Assumptions Explicit
+
+When essential information is missing, the model may make assumptions.
+
+Example:
+
+```text
+Write a SQL query to calculate monthly sales.
+```
+
+Questions remain:
+- What is the table name?
+- Which column contains the sales date?
+- Which column contains the amount?
+- Which database system is being used?
+
+A better prompt supplies the missing information:
+
+```text
+Database: MySQL
+
+Table: Orders
+
+Columns:
+- order_id
+- order_date
+- total_amount
+
+Write a query to calculate total sales
+for each month.
+```
+
+If information cannot be supplied, instruct the model to ask for clarification or state its assumptions.
+
+### 3.6 Use Examples When Necessary
+
+Examples can demonstrate the expected input-output pattern.
+
+For instance:
+
+```text
+Convert temperatures from Celsius to Fahrenheit.
+
+Example:
+Input: 0 Celsius
+Output: 32 Fahrenheit
+
+Now convert:
+Input: 25 Celsius
+```
+
+Examples are particularly useful when the required output pattern is difficult to explain through instructions alone.
+
+## 4. How the Principles Work Together
+
+Consider a task where you want an AI model to review Java code.
+
+A well-designed prompt should combine multiple principles:
+
+```text
+Role:
+Act as an experienced Java code reviewer.
+
+Context:
+I am a Java learner. I understand OOP and basic exception handling.
+
+Task:
+Review the Java code I provide and identify potential problems.
+
+Requirements:
+- Identify compilation errors.
+- Identify logical errors.
+- Explain why each issue occurs.
+- Suggest corrected code.
+- Explain the improvements.
+
+Constraints:
+- Do not rewrite the entire program unnecessarily.
+- Preserve the original program's intended functionality.
+- Do not assume missing requirements.
+
+Output Format:
+1. Overall assessment
+2. Identified issues
+3. Explanation of each issue
+4. Corrected code
+5. Recommendations
+
+Quality Expectations:
+Ensure the proposed code is syntactically valid.
+Clearly distinguish confirmed errors from possible improvements.
+
+Code:
+[Insert Java code here]
+```
+
+This prompt demonstrates:
+
+| Principle | Application |
+|---|---|
+| Clarity | Clearly defines code review as the task. |
+| Specificity | Identifies the types of issues to find. |
+| Context | Explains the user's Java knowledge. |
+| Relevance | Includes only information useful for reviewing code. |
+| Constraints | Prevents unnecessary rewriting. |
+| Structure | Separates instructions into sections. |
+| Testability | Specifies what the review must contain. |
+| Iteration | The prompt can be refined after reviewing actual results. |
+
+## 5. Prompt Design Checklist
+
+Use this checklist before testing an important prompt.
+
+- [ ] Is the task clearly defined?
+- [ ] Is the instruction specific enough?
+- [ ] Is relevant context provided?
+- [ ] Have unnecessary details been removed?
+- [ ] Are constraints clear and realistic?
+- [ ] Are instructions organized logically?
+- [ ] Is the expected output defined?
+- [ ] Can the generated response be evaluated?
+- [ ] Are there any conflicting requirements?
+- [ ] Are missing details or assumptions handled?
+
+Not every item must be present in every simple prompt. Use the checklist according to the complexity of the task.
+
+## 6. Practical Exercises
+
+### Exercise 1 – Identify the Weakness
+
+Identify which prompt design principles are missing or violated in the following prompt:
+
+```text
+Teach me programming and make me an expert.
+Give everything in detail but keep it short.
+```
+
+Consider:
+- Clarity
+- Specificity
+- Context
+- Constraints
+- Conflicting instructions
+- Expected outcome
+
+### Exercise 2 – Improve a Prompt
+
+Improve the following prompt:
+
+```text
+Create a website for me.
+```
+
+Your improved prompt should define:
+- The type of website.
+- The target users.
+- Required features.
+- Technology stack.
+- Design requirements.
+- Expected output.
+
+### Exercise 3 – Experiment with Context
+
+Create two prompts for explaining Java inheritance.
+
+Prompt A:
+Ask the question without providing background information.
+
+Prompt B:
+Provide your current knowledge level and explain what you want to learn.
+
+Run both prompts in separate fresh conversations using the same model.
+
+Compare the responses.
+
+### Exercise 4 – Test Iterative Refinement
+
+1. Write an initial prompt for reviewing Java code.
+2. Run it using an AI model.
+3. Identify weaknesses in the generated response.
+4. Refine the prompt.
+5. Run the refined version.
+6. Compare the results.
+
+Document the changes and observations.
+
+## 7. Evaluating Prompt Quality
+
+Use the following criteria to evaluate prompts during your experiments.
+
+| Evaluation criterion | What it measures |
+|---|---|
+| Clarity | Whether the task is understandable. |
+| Specificity | Whether sufficient task details are provided. |
+| Context relevance | Whether the background information is useful. |
+| Instruction coverage | Whether the important requirements are included. |
+| Constraint consistency | Whether the requirements are compatible. |
+| Output suitability | Whether the expected format matches the task. |
+| Testability | Whether success can be evaluated. |
+| Refinement potential | Whether observed weaknesses can be addressed. |
+
+Remember that these criteria evaluate prompt design. You must separately check the actual response for factual accuracy, completeness, and usefulness.
+
+## 8. Key Takeaways
+
+1. Clarity reduces ambiguity.
+2. Specificity communicates the required details.
+3. Context helps the model understand the situation.
+4. Relevance prevents unnecessary information.
+5. Constraints establish boundaries.
+6. Structure organizes complex instructions.
+7. Testability makes results measurable.
+8. Iteration improves prompts through experimentation.
+9. Explicit assumptions reduce misunderstandings.
+10. Good prompt design focuses on the intended outcome, not prompt length.
+
+## 9. Conclusion
+
+Effective prompt design requires more than combining different prompt components. It requires understanding how to communicate a task clearly, provide relevant information, establish realistic constraints, and define measurable expectations.
+
+The ultimate objective is to design prompts that are useful, reusable, testable, and reliable across practical tasks.
