@@ -1,0 +1,115 @@
+# 1.5  Specificity and Precision
+
+Specificity and precision are two related but different qualities of an effective prompt.
+
+## 1. Specificity
+
+**Definition:** Specificity refers to how much relevant detail you provide about the task.
+
+- **Low specificity:** `Create a Java project.`
+- **High specificity:** `Create a Java-based Library Management System using JDBC and MySQL. Include book management, student management, issue and return functionality, database tables, and CRUD operations.`
+
+## 2. Precision
+
+**Definition:** Precision refers to how accurately your instructions describe the intended result without unnecessary uncertainty or ambiguity.
+
+**Low precision:**
+
+`Create a good Library Management System with proper book handling.`
+
+**High precision:**
+
+`Create a console-based Library Management System using Java 21, JDBC, and MySQL.
+
+Requirements:
+- Use separate model, DAO, and service classes.
+- Implement CRUD operations for books.
+- Allow issuing and returning books.
+- Validate book availability before issuing.
+- Use PreparedStatement for parameterized queries.
+- Handle SQL exceptions.
+- Close database resources using try-with-resources.
+
+Provide the project structure and code for each class.`
+
+## 3. Key Differences
+
+| Specificity | Precision |
+|---|---|
+| Focuses on the amount of relevant detail. | Focuses on the accuracy and clarity of instructions. |
+| Explains what information is required. | Explains exactly how the requirement should be fulfilled. |
+| Reduces missing details. | Reduces ambiguity. |
+| Answers: How detailed? | Answers: How exact? |
+
+## 4. Four Possible Combinations
+
+| Combination | Meaning |
+|---|---|
+| Low specificity + Low precision | Few details and unclear instructions. |
+| High specificity + Low precision | Many details, but some requirements remain ambiguous. |
+| Low specificity + High precision | A narrow or simple request expressed very clearly. |
+| High specificity + High precision | Detailed requirements expressed clearly and accurately. |
+
+
+### 4.1. Low Specificity + Low Precision
+
+**Example:**
+
+```text
+Explain polymorphism in Java with some examples and make it easy to understand.
+```
+
+**Why?**
+
+It provides very little detail about the type of polymorphism, the examples required, or how the explanation should be structured. Phrases such as "some examples" and "easy to understand" are also vague.
+
+### 4.2. High Specificity + Low Precision
+
+**Example:**
+
+```text
+Explain runtime polymorphism in Java for a beginner. Cover parent classes, child classes, method overriding, dynamic method dispatch, inheritance, constructors, access modifiers, and real-world applications. Provide a complete program with multiple classes and explain every line in detail. Make the program simple, efficient, robust, and properly structured.
+```
+
+**Why?**
+
+It includes many specific topics and requirements, but phrases such as "multiple classes," "every line in detail," "efficient," and "properly structured" are not clearly defined. The expected result is still somewhat ambiguous.
+
+### 4.3. Low Specificity + High Precision
+
+**Example:**
+
+```text
+Explain polymorphism in exactly three bullet points.
+```
+
+**Why?**
+
+The output requirement is precise: exactly three bullet points. However, the prompt does not specify the type of polymorphism, the target audience, or the concepts to cover.
+
+### 4.4. High Specificity + High Precision
+
+**Example:**
+
+```text
+Explain runtime polymorphism in Java for a beginner. Use one parent class and two child classes. Provide a compilable program, explain method overriding and dynamic method dispatch, and show the expected output. Limit the explanation to 300 words.
+```
+
+**Why?**
+
+It clearly specifies the topic, audience, program structure, concepts to explain, expected output, and word limit. The instructions leave little room for ambiguity.
+
+---
+
+### Key Difference
+
+- **Specificity:** How much relevant detail does the prompt provide?
+- **Precision:** How clearly and accurately does the prompt communicate the requirements?
+
+**Remember:** A prompt can be detailed but ambiguous, or short but precise. The goal is to make prompts both specific and precise.
+## 5. Key Takeaway
+
+- **Specificity = How much relevant detail do you provide?**
+- **Precision = How accurately and clearly do you express the requirement?**
+
+A good prompt aims for both, depending on the task.
