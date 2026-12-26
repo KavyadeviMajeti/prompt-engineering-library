@@ -1,472 +1,496 @@
+# Prompt Anatomy – Understanding the Eight Components
 
-# Prompt Components in Depth
+## 1. Role – Who should the AI act as?
 
-## 1. Role
+### Explanation
+Role prompting means assigning the AI a particular professional identity, expertise, or perspective.
 
-**What it means:**  
-Role defines the identity, expertise, or perspective the AI should adopt while responding.
+It guides the style, approach, and perspective of the response.
 
-It tells the AI *who it should act as* when performing the task.
+### Why is it important?
+The same question can produce different types of answers depending on the assigned role.
 
-**Why it is important:**
-- Establishes the perspective from which the AI should approach the task.
-- Helps determine the level of expertise and terminology to use.
-- Makes responses more relevant to a particular professional or learning context.
-- Helps align explanations with the user's experience level.
+### Types of roles
 
-**How to write an effective role:**
-- Specify a relevant profession or area of expertise.
-- Mention the subject specialization when necessary.
-- Define the perspective the AI should use.
-- Avoid unnecessarily broad roles.
+| Role type | Example |
+|---|---|
+| Professional role | Act as a senior Java developer. |
+| Educational role | Act as an experienced Java instructor. |
+| Technical role | Act as a database architect. |
+| Analytical role | Act as a data analyst. |
+| Creative role | Act as a creative content writer. |
+| Evaluative role | Act as a technical interviewer. |
+| Advisory role | Act as a career mentor. |
 
-**Examples:**
+### Example
 
-Vague:
-> Act as a teacher.
+**Without role:**
+```text
+Explain JDBC PreparedStatement.
+```
 
-Specific:
-> Act as an experienced Java instructor who specializes in teaching JDBC to students with basic Java knowledge.
+**With role:**
+```text
+Act as an experienced Java instructor
+who teaches JDBC to beginners.
+```
 
-Another example:
-> Act as a senior software engineer experienced in designing scalable Spring Boot applications.
+**Another example:**
+```text
+Act as a senior Java developer.
+Review my JDBC code and identify
+security issues and coding mistakes.
+```
 
-**When to use:**  
-Use role prompting when a task requires a particular area of expertise, professional perspective, teaching approach, or domain-specific knowledge.
+### When to use
+- Learning technical concepts.
+- Reviewing code.
+- Preparing for interviews.
+- Analysing business requirements.
+- Getting domain-specific explanations.
 
----
-
-## 2. Context
-
-**What it means:**  
-Context provides background information that helps the AI understand the situation in which the task needs to be performed.
-
-It explains *what the AI needs to know before completing the task*.
-
-**Why it is important:**
-- Reduces assumptions and misunderstandings.
-- Helps the AI understand the user's situation.
-- Makes responses more relevant to the actual problem.
-- Provides information that may influence the answer.
-
-**What context can include:**
-- User's current knowledge or experience level.
-- Background of the problem.
-- Project or application details.
-- Intended audience.
-- Technologies, tools, or resources being used.
-- Previous decisions or relevant information.
-
-**How to write effective context:**
-- Include only information relevant to the task.
-- Be specific about the current situation.
-- Mention important background details.
-- Avoid unnecessary information that does not affect the response.
-
-**Examples:**
-
-Without context:
-> Explain JDBC transactions.
-
-With context:
-> I know Java fundamentals and basic JDBC operations such as establishing connections, executing SQL queries, and using PreparedStatement. I am currently learning advanced JDBC concepts.
-
-The second prompt helps the AI understand what the user already knows and what background can be assumed.
-
-**When to use:**  
-Use context when the task depends on background information, user knowledge, project details, or a particular situation.
+**Remember:** Assigning a role guides the AI's response. It does not give the model real-world professional experience or guarantee expertise.
 
 ---
 
-## 3. Objective
+## 2. Context – What background information should AI know?
 
-**What it means:**  
-Objective defines the overall goal or outcome you want to achieve through the prompt.
+### Explanation
+Context provides the background information the AI needs to understand your situation, knowledge level, environment, or project.
 
-It answers *why you are asking the AI to perform the task* and *what you ultimately want to accomplish*.
+It helps the AI generate responses relevant to your actual requirements.
 
-**Why it is important:**
-- Gives the AI a clear direction.
-- Keeps the response focused on the intended outcome.
-- Helps distinguish between simply obtaining information and achieving a practical goal.
-- Helps the AI prioritize relevant information.
+### Why is it important?
+Different users may need different explanations for the same topic.
 
-**How to write an effective objective:**
-- Clearly describe the intended outcome.
-- Focus on what you want to achieve rather than only naming a topic.
-- Make the objective realistic and specific.
-- Connect it to the broader purpose when necessary.
+For example:
+- A beginner may need basic JDBC concepts explained first.
+- An experienced developer may want transaction isolation and connection management.
 
-**Examples:**
+### Types of context
 
-Vague:
-> I want to learn SQL.
+| Context type | Meaning | Example |
+|---|---|---|
+| User context | Information about the user | I am a beginner in Java. |
+| Technical context | Technologies and tools being used | I use Java 21 and MySQL. |
+| Project context | Background about the project | I am developing a banking application. |
+| Learning context | Previously learned topics | I have completed JDBC CRUD operations. |
+| Business context | Business purpose or environment | This application is intended for small businesses. |
+| Historical context | Previous actions or progress | I have already implemented database connectivity. |
+| Reference context | Information supplied for the task | Use the database schema provided below. |
 
-Specific:
-> My objective is to understand advanced SQL concepts well enough to write efficient queries and solve practical database problems independently.
+### Example
 
-Another example:
-> My objective is to build a REST API using Spring Boot and understand how its controller, service, and repository layers communicate.
+```text
+I am learning JDBC.
 
-**When to use:**  
-Use an objective when the task is part of a larger learning goal, project, decision, or practical outcome.
+My current knowledge:
+- Java variables and methods.
+- Classes and objects.
+- Basic SQL queries.
+- MySQL database basics.
+
+I have completed JDBC CRUD operations
+but have not learned transactions.
+```
+
+### When to use
+- Learning new concepts.
+- Building applications.
+- Debugging existing code.
+- Analysing documents.
+- Continuing an existing project.
+
+**Remember:** Provide relevant context, not your entire background. Irrelevant information can distract from the actual task.
 
 ---
 
-## 4. Task
+## 3. Objective – What do you ultimately want to achieve?
 
-**What it means:**  
-Task describes the specific action or work the AI must perform to achieve the objective.
+### Explanation
+Objective defines the final outcome or goal you want to achieve through the AI's response.
 
-It answers *what exactly the AI should do*.
+It explains why you are asking AI to perform a particular task.
 
-**Why it is important:**
-- Converts a broad objective into actionable instructions.
-- Reduces ambiguity.
-- Defines the scope of the requested work.
-- Helps the AI understand the expected operations.
+### Why is it important?
+It helps the AI understand what a successful result should accomplish, rather than simply completing an isolated instruction.
 
-**How to write an effective task:**
-- Start with a clear action verb.
-- Specify the subject or material to work on.
-- Break complex tasks into smaller steps.
-- Mention the expected actions explicitly.
+### Types of objectives
 
-**Useful action verbs:**
-- Explain
-- Analyze
-- Compare
-- Generate
-- Evaluate
-- Debug
-- Summarize
-- Design
-- Implement
-- Review
-- Rewrite
+| Objective type | Example |
+|---|---|
+| Learning objective | Understand JDBC transactions well enough to implement them independently. |
+| Development objective | Build a functional banking application. |
+| Problem-solving objective | Identify and fix the root cause of a database error. |
+| Research objective | Produce an evidence-based comparison of Java frameworks. |
+| Interview objective | Become confident answering Java interview questions. |
+| Improvement objective | Improve the readability and performance of existing code. |
+| Decision-making objective | Select a suitable database for a project. |
 
-**Examples:**
+### Example
 
-Vague:
-> Help me with SQL.
+```text
+Help me understand JDBC PreparedStatement
+so that I can independently use it
+in real-world Java applications.
+```
 
-Specific:
-> Explain SQL window functions, demonstrate ROW_NUMBER(), RANK(), and DENSE_RANK() with sample tables, and show how to use them to identify the top three salaries in each department.
-
-Another example:
-> Review the following Java code, identify logical errors, explain why they occur, and provide a corrected version.
-
-**Objective vs Task:**
+### Objective vs Task
 
 | Objective | Task |
 |---|---|
-| Describes the overall goal. | Describes the specific action. |
-| Explains what you want to achieve. | Explains what the AI must do. |
-| Focuses on the outcome. | Focuses on the work. |
+| Understand PreparedStatement deeply. | Explain how PreparedStatement works. |
+| Become better at Java interviews. | Ask me 10 JDBC interview questions. |
+| Build a banking application. | Implement the money transfer functionality. |
+| Debug a database error. | Analyse the stack trace and identify the cause. |
 
-Example:
-
-- Objective: Become capable of writing advanced SQL queries independently.
-- Task: Teach window functions using explanations, sample tables, query examples, and practice problems.
-
-**When to use:**  
-Every prompt that requests work from an AI should contain a clear task.
+**Remember:** Objective tells AI what you want to achieve. Task tells AI what work it should perform.
 
 ---
 
-## 5. Constraints
+## 4. Task – What exactly should AI do?
 
-**What it means:**  
-Constraints define the boundaries, limitations, conditions, and rules the AI must follow while completing the task.
+### Explanation
+Task specifies the actual action or work that AI must perform.
 
-They specify *what the AI should or should not do*.
+It converts your objective into clear instructions.
 
-**Why it is important:**
-- Prevents unwanted responses.
-- Keeps the output within the required scope.
-- Controls complexity and response length.
-- Ensures the answer follows the user's requirements.
-- Reduces irrelevant explanations and assumptions.
+### Why is it important?
+A broad objective alone may not tell the AI what steps or deliverables are required.
 
-**Types of constraints:**
+Breaking the work into smaller tasks makes the expected response clearer.
 
-**A. Knowledge-level constraints**
+### Common task types
 
-Define the assumed knowledge of the user.
+| Task type | Example |
+|---|---|
+| Explanation | Explain how JDBC transactions work. |
+| Generation | Generate Java code for a banking application. |
+| Analysis | Analyse this SQL query and identify performance issues. |
+| Comparison | Compare Statement and PreparedStatement. |
+| Transformation | Convert this Java code into Python. |
+| Summarization | Summarize this technical document. |
+| Classification | Categorize these customer reviews by sentiment. |
+| Extraction | Extract all table names from this SQL script. |
+| Evaluation | Evaluate my Java code against coding best practices. |
+| Debugging | Find and fix errors in this Java program. |
 
-Example:
-> Assume I know SQL fundamentals. Do not explain basic SELECT, INSERT, UPDATE, and DELETE statements.
+### Example
 
-**B. Content constraints**
+```text
+Explain how PreparedStatement works.
 
-Define what should or should not be included.
+Cover the following:
+1. How SQL queries are prepared.
+2. How parameter placeholders work.
+3. How values are supplied.
+4. How the query is executed.
+5. How results are returned.
+```
 
-Example:
-> Focus only on SQL window functions. Do not include stored procedures or triggers.
+### Task decomposition
 
-**C. Technical constraints**
+A complex task can be divided into smaller subtasks.
 
-Specify technologies, tools, or versions.
+For example:
 
-Example:
-> Use Java 21 and MySQL for all code examples.
+**Main task:** Build a Library Management System.
 
-**D. Length constraints**
+**Subtasks:**
+1. Design the database.
+2. Create Java model classes.
+3. Implement DAO classes.
+4. Implement CRUD operations.
+5. Add issue and return functionality.
+6. Handle exceptions.
+7. Test the application.
 
-Control the amount of information.
-
-Example:
-> Keep each concept explanation within 300 words.
-
-**E. Style constraints**
-
-Control the tone and language.
-
-Example:
-> Use simple, beginner-friendly language. Avoid unnecessarily complex technical terminology.
-
-**F. Process constraints**
-
-Specify how the AI should approach the task.
-
-Example:
-> Explain the concept first, then provide an example, and finally give me a practice question.
-
-**G. Assumption constraints**
-
-Prevent the AI from inventing missing information.
-
-Example:
-> If important information is missing, ask me before making assumptions.
-
-**How to write effective constraints:**
-- State restrictions explicitly.
-- Avoid conflicting requirements.
-- Specify important technical limitations.
-- Distinguish essential restrictions from preferences.
-
-**When to use:**  
-Use constraints whenever the response must follow specific rules, technical requirements, knowledge boundaries, or formatting limitations.
+**Remember:** One objective can contain multiple tasks and subtasks.
 
 ---
 
-## 6. Examples
+## 5. Constraints – What boundaries should AI follow?
 
-**What it means:**  
-Examples provide sample inputs, expected outputs, reference responses, or demonstrations that show the AI what kind of result you expect.
+### Explanation
+Constraints define the rules, limitations, boundaries, and conditions AI should follow while completing the task.
 
-This technique is also related to *few-shot prompting* when examples are provided to guide the AI's response.
+They help control the scope and style of the response.
 
-**Why it is important:**
-- Demonstrates the expected response pattern.
-- Reduces ambiguity in instructions.
-- Helps establish tone, structure, and level of detail.
-- Provides a reference for consistent outputs.
-- Helps the AI understand patterns that are difficult to describe using instructions alone.
+### Why are they important?
+Without constraints, AI might:
+- Introduce technologies you have not learned.
+- Provide unnecessarily complicated explanations.
+- Ignore your preferred programming language.
+- Generate responses that exceed your required length.
 
-**Types of examples:**
+### Types of constraints
 
-**A. Input-output examples**
+| Constraint type | Meaning | Example |
+|---|---|---|
+| Knowledge | Defines assumed knowledge | Assume I know basic Java but not advanced JDBC. |
+| Technology | Specifies allowed technologies | Use Java and MySQL only. |
+| Length | Controls response length | Keep the explanation under 500 words. |
+| Scope | Defines what to include or exclude | Do not discuss Hibernate. |
+| Style | Controls communication style | Use beginner-friendly English. |
+| Safety | Prevents unsafe or sensitive output | Do not expose passwords or credentials. |
+| Resource | Limits information sources | Use only the supplied document. |
 
-Show how a particular input should be transformed into an output.
+### Positive vs Negative constraints
 
-Example:
+**Positive instructions** describe what AI should do.
 
-Input:
-> Explain SQL joins.
+```text
+Use Java code with MySQL.
+Explain every important line.
+Use beginner-friendly language.
+```
 
-Expected output:
-> Definition → Visual explanation → Example tables → SQL query → Result → Real-world use case.
+**Negative instructions** describe what AI should avoid.
 
-**B. Style examples**
+```text
+Do not use Spring Boot.
+Do not skip code explanations.
+Do not introduce advanced frameworks.
+```
 
-Show the tone or writing style expected.
+### Example
 
-Example:
-> Use this writing style: Explain technical concepts using everyday situations before introducing technical terminology.
+```text
+CONSTRAINTS:
 
-**C. Few-shot examples**
+- Assume I know basic Java and SQL.
+- Do not assume advanced JDBC knowledge.
+- Use Java and MySQL.
+- Avoid unnecessary technical jargon.
+- Explain important lines of code.
+- Do not introduce Spring Boot.
+```
 
-Provide multiple examples that demonstrate a pattern the AI should follow.
-
-Example:
-
-Input: `apple`
-
-Output: `APPLE`
-
-Input: `banana`
-
-Output: `BANANA`
-
-Input: `orange`
-
-Output: `ORANGE`
-
-The AI can identify the transformation pattern and apply it to new inputs.
-
-**D. Reference examples**
-
-Provide an existing answer, document, or template that the AI should use as a reference.
-
-Example:
-> Follow the explanation structure used in the sample below when explaining other JDBC concepts.
-
-**How to provide effective examples:**
-- Use examples relevant to the actual task.
-- Make the expected pattern clear.
-- Include enough examples to demonstrate the desired behavior.
-- Ensure examples do not contradict the instructions.
-- Clearly separate examples from instructions.
-
-**When to use:**  
-Use examples when the expected output is difficult to describe, when consistency matters, or when the AI must follow a particular pattern.
+**Best practice:** Prefer actionable positive instructions where possible. For example, instead of saying "Don't make it complicated", say "Use simple language and explain technical terms when they first appear."
 
 ---
 
-## 7. Output Format
+## 6. Examples – How should AI behave or respond?
 
-**What it means:**  
-Output format specifies how the AI should organize and present its response.
+### Explanation
+Examples demonstrate the kind of input, output, response structure, or behaviour you expect from AI.
 
-It answers *how the final result should look*.
+They act as reference patterns that the model can follow.
 
-**Why it is important:**
-- Makes responses easier to read and understand.
-- Ensures consistent output.
-- Helps organize complex information.
-- Makes the response easier to reuse in documents, code, reports, or applications.
+### Why are they important?
+Sometimes explaining your requirements in words is not enough.
 
-**Common output formats:**
+Showing an example makes your expectations clearer and helps maintain consistency.
 
-**A. Bullet points**
+### Types of examples
 
-Useful for concise explanations and lists.
+| Example type | Purpose | Example |
+|---|---|---|
+| Input-output example | Shows the expected transformation | Input: Explain inheritance. Output: Definition, example, Java code. |
+| Formatting example | Shows the expected structure | Provide a sample table to follow. |
+| Style example | Demonstrates the desired writing style | Provide a sample beginner-friendly explanation. |
+| Behaviour example | Demonstrates how AI should respond | Show how to ask a clarifying question. |
+| Domain example | Provides a real-world scenario | Use a banking application to explain transactions. |
+| Code example | Demonstrates the expected coding pattern | Provide a sample JDBC implementation. |
 
-Example:
-> Present the key differences as bullet points.
+### Example: Demonstrating expected explanation
 
-**B. Tables**
+```text
+EXAMPLE OF EXPECTED EXPLANATION:
 
-Useful for comparisons and structured information.
+Concept:
+PreparedStatement executes parameterized
+SQL queries.
 
-Example:
-> Compare INNER JOIN, LEFT JOIN, RIGHT JOIN, and FULL OUTER JOIN in a table.
+Real-world example:
+A banking application retrieves account
+details using an account number.
 
-**C. Step-by-step format**
+Code:
+Provide a Java JDBC example.
 
-Useful for tutorials and procedures.
+Explanation:
+Explain each important line.
 
-Example:
-> Explain the implementation process step by step.
+Practice:
+Ask one question about the concept.
+```
 
-**D. Code blocks**
+### Example: Input-output pattern
 
-Useful for programming tasks.
+```text
+Example 1:
 
-Example:
-> Provide separate Java code blocks for each JDBC operation.
+Input: Explain inheritance.
 
-**E. Structured sections**
+Output:
+- Definition.
+- Real-world example.
+- Java code.
+- Code explanation.
 
-Useful for detailed explanations.
+Example 2:
 
-Example:
-> Organize every concept using Definition, Working, Syntax, Example, Output, and Real-world Application.
+Input: Explain polymorphism.
 
-**F. JSON or other structured data**
+Output:
+- Definition.
+- Real-world example.
+- Java code.
+- Code explanation.
 
-Useful when the output will be consumed by software or another system.
+Now explain encapsulation using
+the same structure.
+```
 
-Example:
-> Return the result as valid JSON with the fields `concept`, `definition`, and `example`.
+### Connection to Few-shot prompting
 
-**How to specify an effective output format:**
-- Name the required structure.
-- Define the sections or fields.
-- Specify the order of sections.
-- Include formatting requirements when necessary.
-- Mention whether the output must be machine-readable.
+When you provide a small number of input-output examples to demonstrate a pattern, this is called Few-shot prompting.
 
-**When to use:**  
-Use output-format instructions when the structure, presentation, or reusability of the response matters.
+- Zero-shot: No examples are provided.
+- One-shot: One example is provided.
+- Few-shot: A few examples are provided.
 
----
-
-## 8. Evaluation Criteria
-
-**What it means:**  
-Evaluation criteria define the standards or conditions that the AI should use to judge whether its response successfully meets the requirements.
-
-They answer *what makes the response good or acceptable*.
-
-**Why it is important:**
-- Establishes clear quality expectations.
-- Helps the AI focus on correctness and completeness.
-- Reduces superficial or incomplete answers.
-- Provides measurable standards for reviewing generated results.
-- Makes it easier to identify gaps and improve responses.
-
-**Common evaluation criteria:**
-
-**A. Accuracy**
-
-The information must be factually and technically correct.
-
-Example:
-> Ensure that all SQL queries are syntactically correct and compatible with MySQL.
-
-**B. Completeness**
-
-The response must cover all requested parts.
-
-Example:
-> Cover the concept, syntax, working, examples, and practical applications.
-
-**C. Relevance**
-
-The response must stay focused on the requested topic.
-
-Example:
-> Include only information directly related to JDBC transactions.
-
-**D. Clarity**
-
-The response must be understandable to the intended audience.
-
-Example:
-> A student with basic Java knowledge should be able to understand the explanation.
-
-**E. Practical applicability**
-
-The response should demonstrate how the concept is used in real situations.
-
-Example:
-> Include a realistic banking transaction example using commit and rollback.
-
-**F. Consistency**
-
-The response should follow the same terminology and structure throughout.
-
-Example:
-> Use consistent table names, variable names, and terminology across all code examples.
-
-**G. Testability**
-
-The result should be verifiable.
-
-Example:
-> Include expected outputs and test cases so the correctness of the code can be checked.
-
-**How to write effective evaluation criteria:**
-- Define what a successful response must contain.
-- Use specific and observable quality standards.
-- Prioritize the most important requirements.
-- Avoid vague expectations such as "make it perfect."
-- Include verification requirements when correctness matters.
-
-**When to use:**  
-Use evaluation criteria for complex tasks, code generation, analysis, research, document creation, and any task where the quality of the result must be checked.
+**Remember:** Examples demonstrate the expected pattern. They do not replace clear task instructions.
 
 ---
 
+## 7. Output Format – How should AI present its answer?
+
+### Explanation
+Output format defines how the AI should organize and present the generated response.
+
+It controls the structure and representation of the answer.
+
+### Why is it important?
+The same information can be presented in different ways.
+
+For example:
+- A comparison is easier to understand in a table.
+- A tutorial is easier to follow step by step.
+- An API may require structured JSON.
+- Study notes may need headings and bullet points.
+
+### Common output formats
+
+| Output format | When to use |
+|---|---|
+| Paragraphs | Detailed explanations. |
+| Bullet points | Short notes and key points. |
+| Numbered lists | Ordered steps and procedures. |
+| Tables | Comparisons and structured data. |
+| Markdown | Documentation and GitHub notes. |
+| JSON | Structured data and API integration. |
+| XML | Structured, labelled information. |
+| Code blocks | Programming examples. |
+| CSV | Tabular data exchange. |
+| Step-by-step format | Tutorials and instructions. |
+
+### Example
+
+```text
+OUTPUT FORMAT:
+
+1. Concept
+2. Why it is needed
+3. Internal working
+4. Real-world example
+5. Java code
+6. Line-by-line explanation
+7. Common mistakes
+8. Practice questions
+```
+
+### Example: JSON output
+
+```text
+Return the result in JSON format:
+
+{
+  "concept": "",
+  "definition": "",
+  "example": "",
+  "advantages": []
+}
+```
+
+**Important:** Requesting JSON does not automatically guarantee valid JSON. Applications should validate the output or use supported structured-output features.
+
+---
+
+## 8. Evaluation Criteria – How do you define a good answer?
+
+### Explanation
+Evaluation criteria define the standards or conditions that the AI's response must satisfy to be considered successful.
+
+They tell AI how the final output will be judged.
+
+### Why are they important?
+A response may look professional but still contain:
+- Incorrect technical information.
+- Incomplete explanations.
+- Incorrect code.
+- Missing implementation steps.
+- Irrelevant content.
+
+Evaluation criteria help you judge the actual quality of the result rather than its appearance.
+
+### Types of evaluation criteria
+
+| Criterion | What you evaluate |
+|---|---|
+| Accuracy | Is the information correct? |
+| Completeness | Are all required topics covered? |
+| Relevance | Does the answer address the actual requirement? |
+| Clarity | Can the intended audience understand it? |
+| Practicality | Can the solution be implemented? |
+| Consistency | Does it follow the requested structure? |
+| Reliability | Are assumptions and uncertain claims appropriately identified? |
+
+### Example
+
+```text
+EVALUATION CRITERIA:
+
+- Technical accuracy is essential.
+- Explanation must be suitable for beginners.
+- Code must compile with the stated environment.
+- Explain why PreparedStatement is useful.
+- Include parameterized SQL queries.
+- Do not omit important implementation steps.
+```
+
+### When to use
+- Generating code.
+- Reviewing code.
+- Creating technical documentation.
+- Analysing research.
+- Building applications.
+- Producing structured reports.
+
+**Remember:** Evaluation criteria define what a successful response must achieve. They are especially useful for complex or high-impact tasks.
+
+---
+
+# Quick Revision – All Eight Components
+
+| Component | Main question | Purpose |
+|---|---|---|
+| Role | Who should AI act as? | Defines perspective. |
+| Context | What should AI know? | Provides background. |
+| Objective | What do I want to achieve? | Defines the goal. |
+| Task | What should AI do? | Specifies the work. |
+| Constraints | What rules should AI follow? | Establishes boundaries. |
+| Examples | What should the response look like? | Demonstrates expected behaviour. |
+| Output format | How should AI present the result? | Defines response structure. |
+| Evaluation criteria | What makes the response good? | Defines quality standards. |
+
+## Important principle
+
+You do not need all eight components in every prompt.
+
+For a simple task such as translating a sentence, you may only need a task and output format.
+
+For a complex task such as teaching JDBC transactions or designing a complete application, using all eight components may be helpful.
+
+**Professional prompt engineering is not about writing the longest prompt. It is about providing the right information, clear instructions, and measurable expectations.**
