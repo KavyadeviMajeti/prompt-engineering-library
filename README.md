@@ -66,7 +66,7 @@ AI-generated outputs are treated as suggestions rather than guaranteed facts. Im
 
 ## Author
 
-[Your Name]
+**Kavya Devi Majeti**
 
 B.Tech – Computer Science and Engineering  
 RGUKT Ongole
