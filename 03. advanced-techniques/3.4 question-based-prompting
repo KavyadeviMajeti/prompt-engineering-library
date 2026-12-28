@@ -1,0 +1,374 @@
+# Question-Based Prompting
+
+## 1. Introduction
+
+Question-Based Prompting is a prompt engineering technique in which we guide an LLM by asking specific, clear, and purposeful questions to obtain the information or response we need.
+
+Instead of giving the model only a direct instruction, we frame the request as one or more questions that guide its response, explanation, or analysis.
+
+**Simple definition:**
+
+Question-Based Prompting means using carefully designed questions to guide an LLM towards a desired response.
+
+---
+
+## 2. Why Do We Need Question-Based Prompting?
+
+Consider that you are learning JDBC.
+
+You ask an LLM:
+
+```text
+Explain JDBC transactions.
+```
+
+The LLM might provide a general explanation, but you may still have several unanswered questions:
+
+- Why do we need transactions?
+- What happens if one SQL operation fails?
+- What is the difference between commit and rollback?
+- Why is auto-commit enabled by default?
+- How do transactions work in a real banking application?
+
+Instead of depending on one broad request, we can ask targeted questions that explore the topic step by step.
+
+Question-Based Prompting helps us:
+
+1. Explore a topic from different perspectives.
+2. Identify missing information.
+3. Understand complex concepts progressively.
+4. Investigate causes and consequences.
+5. Obtain more focused explanations.
+
+---
+
+## 3. Types of Questions Used in Question-Based Prompting
+
+Different questions serve different purposes.
+
+### A. Definition-Based Questions
+
+These questions help us understand what something is.
+
+**Example:**
+
+```text
+What is dependency injection in Spring Boot?
+```
+
+**Purpose:** Understand the meaning of a concept.
+
+### B. Why-Based Questions
+
+These questions explore the reason behind something.
+
+**Example:**
+
+```text
+Why does Spring Boot use dependency injection
+instead of requiring developers to create every
+object manually?
+```
+
+**Purpose:** Understand why a concept or technology is needed.
+
+### C. How-Based Questions
+
+These questions explore how something works.
+
+**Example:**
+
+```text
+How does Spring Boot inject dependencies into a class?
+Explain the process step by step.
+```
+
+**Purpose:** Understand the working process.
+
+### D. What-If Questions
+
+These questions explore possible situations and consequences.
+
+**Example:**
+
+```text
+What happens if a class has a dependency but
+Spring cannot find a suitable bean to inject?
+```
+
+**Purpose:** Understand failure scenarios and edge cases.
+
+### E. Comparison-Based Questions
+
+These questions help us understand differences between concepts.
+
+**Example:**
+
+```text
+How are constructor injection and field injection
+different in Spring Boot?
+
+Which approach is generally preferred and why?
+```
+
+**Purpose:** Understand similarities, differences, and trade-offs.
+
+### F. Analytical Questions
+
+These questions ask the LLM to investigate a situation and provide reasoning.
+
+**Example:**
+
+```text
+A Spring Boot application starts successfully,
+but an API returns HTTP 500.
+
+What could be the possible causes?
+
+How would you investigate the issue?
+```
+
+**Purpose:** Analyze situations and explore possible solutions.
+
+---
+
+## 4. How Question-Based Prompting Works
+
+The general workflow is:
+
+1. **Identify the topic or problem:** Decide what you want to understand or investigate.
+2. **Formulate relevant questions:** Create questions covering the important aspects.
+3. **Submit questions to the LLM:** Ask them together or progressively.
+4. **Examine the response:** Check whether the questions were answered correctly.
+5. **Ask follow-up questions:** Explore unclear areas and missing details.
+
+### Workflow
+
+```text
+Identify the topic or problem
+          |
+          v
+Formulate relevant questions
+          |
+          v
+Submit questions to the LLM
+          |
+          v
+Receive and examine the response
+          |
+          v
+Ask follow-up questions
+          |
+          v
+Develop deeper understanding
+```
+
+---
+
+## 5. Practical Examples
+
+### Example 1: Learning a Java Concept
+
+Suppose you want to learn Java multithreading.
+
+**Basic Prompt:**
+
+```text
+Explain Java multithreading.
+```
+
+**Question-Based Prompt:**
+
+```text
+I am a third-year CSE student learning Java.
+
+I want to understand multithreading.
+
+1. What is multithreading in Java?
+
+2. Why do applications need multiple threads?
+
+3. How is a thread different from a process?
+
+4. How can we create threads in Java?
+
+5. What is the difference between extending Thread
+   and implementing Runnable?
+
+6. What happens when multiple threads access
+   shared data?
+
+7. What is synchronization, and why is it needed?
+
+8. Can you demonstrate a real-world example using Java code?
+
+Explain each question step by step using beginner-friendly language.
+```
+
+**What changed?**
+
+The basic prompt asks for a general explanation.
+
+The question-based prompt identifies the specific areas that the explanation should cover.
+
+### Example 2: Debugging a Programming Problem
+
+**Prompt:**
+
+```text
+My Java application throws a NullPointerException.
+
+1. What does this exception mean?
+
+2. What are the common reasons for this exception?
+
+3. How can I identify the exact line causing it?
+
+4. How can I debug the problem?
+
+5. What changes can prevent this issue in the future?
+
+Explain the debugging process step by step.
+```
+
+This guides the LLM to investigate the problem rather than simply provide a definition of the exception.
+
+### Example 3: Research and Technology Comparison
+
+**Prompt:**
+
+```text
+I am researching MongoDB and PostgreSQL.
+
+1. What are the main differences between them?
+
+2. How do their data models differ?
+
+3. How do they handle relationships between data?
+
+4. What are their strengths and limitations?
+
+5. Which one is suitable for an application
+   with complex relational data, and why?
+
+Provide a comparison table and explain your conclusions.
+```
+
+This uses questions to explore multiple dimensions of a technical decision.
+
+---
+
+## 6. Question-Based Prompting vs Other Techniques
+
+| Technique | Main focus |
+|---|---|
+| Zero-shot | Give instructions without demonstrations. |
+| One-shot | Provide one task-specific demonstration. |
+| Few-shot | Provide multiple task-specific demonstrations. |
+| Role-based | Assign a perspective or role. |
+| Contextual | Provide relevant background information. |
+| Structured | Organize prompt information into sections. |
+| Audience-based | Specify who the response is intended for. |
+| Conditional | Define instructions based on conditions. |
+| Template-based | Create reusable prompts with placeholders. |
+| Question-based | Guide the response using purposeful questions. |
+
+**Important distinction:**
+
+Question-Based Prompting focuses on how we formulate requests through questions.
+
+It does not necessarily replace the other techniques. It can be combined with them.
+
+### Combining Role-Based and Question-Based Prompting
+
+```text
+Act as a senior Java developer.
+
+I am learning Spring Boot.
+
+1. What is dependency injection?
+
+2. Why is it important?
+
+3. How does Spring implement it?
+
+4. What are the common mistakes beginners make?
+
+Explain with practical examples.
+```
+
+Here, the prompt uses both role-based and question-based prompting.
+
+---
+
+## 7. Where Can We Use Question-Based Prompting?
+
+### Education
+- Understanding difficult academic concepts.
+- Exploring topics from different perspectives.
+- Preparing for examinations.
+
+### Programming
+- Debugging applications.
+- Understanding existing code.
+- Investigating technical problems.
+- Exploring implementation approaches.
+
+### Research
+- Investigating a topic through multiple questions.
+- Comparing technologies.
+- Understanding research findings.
+
+### Interview Preparation
+- Generating technical interview questions.
+- Exploring follow-up questions.
+- Understanding the reasoning behind answers.
+
+### Problem-Solving
+- Breaking down complex problems.
+- Investigating possible causes.
+- Exploring alternative solutions.
+
+---
+
+## 8. Advantages
+
+1. **Focused Responses:** Questions direct attention towards specific information.
+2. **Deeper Understanding:** Different questions explore different dimensions of a topic.
+3. **Better Exploration:** Follow-up questions help investigate unclear areas.
+4. **Problem Decomposition:** Complex topics can be explored through smaller questions.
+5. **Flexibility:** Questions can be modified based on the responses received.
+
+---
+
+## 9. Limitations
+
+1. **Poorly Framed Questions:** Vague questions may produce vague answers.
+2. **Too Many Questions:** Excessive questions can create lengthy or unfocused responses.
+3. **Overlapping Questions:** Repeated questions may produce redundant information.
+4. **Incomplete Answers:** The LLM may skip questions or misunderstand what is being asked.
+5. **Incorrect Information:** Asking questions does not guarantee factual accuracy.
+
+---
+
+## 10. Best Practices
+
+- Ask clear and specific questions.
+- Arrange questions in a logical sequence.
+- Use follow-up questions when something is unclear.
+- Avoid asking several unrelated questions in one prompt.
+- Specify the expected depth of explanation.
+- Ask for examples when practical understanding is important.
+- Verify important technical or factual claims.
+
+---
+
+## 11. Key Takeaways
+
+- Question-Based Prompting uses carefully designed questions to guide LLM responses.
+- Questions can explore definitions, reasons, processes, comparisons, scenarios, and analysis.
+- It is especially useful for learning, research, and problem-solving.
+- It can be combined with other prompting techniques.
+- Good questions are more important than simply asking many questions.
+
+**The main idea:** A broad question may give you a broad answer. Purposeful questions help you explore exactly what you want to understand.
