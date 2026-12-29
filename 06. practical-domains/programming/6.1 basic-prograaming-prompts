@@ -1,0 +1,149 @@
+#  Basic Programming Prompts
+
+## 1. Overview
+
+Basic Programming Prompts focus on using AI models to perform common programming tasks through clear and structured instructions.
+
+Instead of simply asking AI to write code, this topic explores how to communicate programming requirements effectively to obtain relevant, understandable, and useful results.
+
+The objective is to understand how Prompt Engineering can assist developers during different stages of basic programming.
+
+## 2. Learning Objectives
+
+- Understand how to write effective programming prompts.
+- Generate code based on specific requirements.
+- Ask AI to explain existing code.
+- Modify existing implementations.
+- Convert code between programming languages.
+- Implement new features in existing applications.
+- Identify programming errors using AI assistance.
+
+## 3. Types of Basic Programming Prompts
+
+### 3.1 Code Generation
+
+Generate code based on a given programming requirement.
+
+**Example:** Asking AI to create a Java program to check whether a number is prime.
+
+### 3.2 Code Explanation
+
+Understand existing code through step-by-step explanations.
+
+**Example:** Asking AI to explain Java loops, methods, conditions, and program execution.
+
+### 3.3 Code Modification
+
+Modify existing code according to new requirements without unnecessarily changing unrelated functionality.
+
+**Example:** Extending a basic calculator to support additional mathematical operations.
+
+### 3.4 Code Conversion
+
+Convert an existing implementation from one programming language to another while preserving its functionality.
+
+**Example:** Converting a Python program into Java.
+
+### 3.5 Feature Implementation
+
+Implement a specific feature within an existing application.
+
+**Example:** Adding a student search feature to a Java Student Management System.
+
+### 3.6 Code Error Identification
+
+Analyze existing code, identify errors, explain their causes, and suggest corrections.
+
+**Example:** Identifying compilation errors in a Java program.
+
+## 4. Anatomy of a Good Programming Prompt
+
+A structured programming prompt generally includes five elements:
+
+| Element | Purpose |
+|---|---|
+| Task | Defines what the AI needs to accomplish. |
+| Context | Provides background information about the task. |
+| Requirements | Specifies the expected functionality. |
+| Constraints | Defines technical limitations and implementation rules. |
+| Expected Output | Describes how the response should be presented. |
+
+## 5. Weak vs Structured Prompts
+
+**Weak Prompt:**
+
+```text
+Create a login system using Java.
+```
+
+**Structured Prompt:**
+
+```text
+Task:
+Create a login system using Java.
+
+Context:
+This login system is part of a student management
+application.
+
+Requirements:
+1. Accept username and password.
+2. Validate user credentials.
+3. Display appropriate login messages.
+4. Separate authentication logic into a method.
+
+Constraints:
+1. Use Java.
+2. Follow object-oriented programming principles.
+3. Use meaningful variable names.
+
+Expected Output:
+1. Complete Java source code.
+2. Implementation explanation.
+3. Sample input and output.
+```
+
+A structured prompt provides clearer instructions and helps the AI understand the intended implementation.
+
+## 6. Common Mistakes
+
+- Providing vague programming requirements.
+- Not mentioning the programming language.
+- Ignoring technical constraints.
+- Providing insufficient context about existing projects.
+- Accepting generated code without verification.
+- Asking AI to modify code without specifying what must remain unchanged.
+
+## 7. Practical Exercise
+
+**Scenario:** Develop a Java Student Management System that allows users to:
+
+- Add student details.
+- View all students.
+- Search students using their IDs.
+
+**Task:** Create a structured programming prompt containing:
+
+1. Task
+2. Context
+3. Requirements
+4. Constraints
+5. Expected Output
+
+Evaluate whether the prompt communicates the complete requirement clearly.
+
+## 8. Key Takeaways
+
+- Prompt clarity directly influences the relevance of AI-generated code.
+- Specific requirements produce more focused implementations.
+- Context helps AI understand the purpose of a programming task.
+- Constraints help prevent unwanted implementation choices.
+- AI-generated code must always be reviewed, executed, and tested.
+
+## 9. Expected Outcome
+
+After completing this topic, I should be able to construct structured programming prompts for common development tasks and evaluate whether the generated results satisfy the given requirements.
+
+---
+
+**Focus:** Structured Instructions + Code Generation + Code Understanding + Practical Experimentation
