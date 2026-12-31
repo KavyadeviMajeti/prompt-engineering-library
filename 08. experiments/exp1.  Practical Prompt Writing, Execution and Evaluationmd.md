@@ -8,6 +8,15 @@ I will select one common task, create three different prompt versions, execute t
 
 Based on the evaluation results, I will identify the weaknesses of the first three prompts and design an improved fourth prompt.
 
+## Practical workflow
+
+<p align="center">
+  <img src="images/experiment-01-workflow.png"
+       alt="Prompt Engineering Experiment Workflow"
+       width="850">
+</p>
+
+
 ### Experiment Workflow
 
 ```text
