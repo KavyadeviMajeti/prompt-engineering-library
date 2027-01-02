@@ -135,6 +135,12 @@ During this experiment, pay attention to:
 ```
 
 ---
+| **Iterative Prompting**                                           | **Self-Consistency Prompting**                                                               |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Refines instructions over multiple iterations.                    | Compares multiple independently generated responses.                                         |
+| Focuses on improving the prompt.                                  | Focuses on improving confidence in the answer.                                               |
+| Uses feedback from previous outputs to refine subsequent prompts. | Uses agreement and differences across multiple outputs to identify the most reliable answer. |
+
 
 ## 7. Completion Checklist
 
