@@ -1,83 +1,126 @@
-# Self-Consistency Prompting
+# Experiment 05 – Self-Consistency Prompting
 
-## Java-Based Student Result Management System
+## 1. Experiment Overview
 
-## 1. Introduction
+### Objective
 
-Self-Consistency Prompting is a prompting technique in which an AI model generates multiple independent responses to the same problem. These responses are compared to identify common decisions, evaluate differences, and select a more reliable solution.
+Understand and apply Self-Consistency Prompting to improve the reliability of AI-generated solutions by generating multiple independent responses, comparing their reasoning and identifying the most consistent approach.
 
-This experiment explores how comparing multiple AI-generated solutions can improve the reliability and quality of a Java application.
+### Practical Task
 
-## 2. Experiment Objective
+Develop a **Java-Based Student Result Management System** using Core Java and Object-Oriented Programming.
 
-- Understand the concept of Self-Consistency Prompting.
-- Generate multiple independent solutions for the same programming problem.
-- Compare the generated solutions.
-- Identify common and reliable design decisions.
-- Evaluate the correctness and quality of the final implementation.
-- Understand whether comparing multiple responses helps improve solution reliability.
+The application should:
 
-## 3. Problem Statement
-
-Develop a **Java-based Student Result Management System** using Core Java and Object-Oriented Programming.
-
-The application should allow users to enter student details and subject marks, calculate results, assign grades, and display student performance.
-
-## 4. Functional Requirements
-
-The application should support the following features:
-
-### Student Details
-- Accept student ID.
-- Accept student name.
-- Accept marks for multiple subjects.
-
-### Result Calculation
-- Calculate total marks.
-- Calculate average marks.
+- Accept student details.
+- Accept marks in multiple subjects.
+- Calculate total and average marks.
 - Assign grades based on average marks.
+- Display a student result report.
+- Validate user inputs.
+- Handle invalid inputs appropriately.
 
-### Result Display
-- Display student details.
-- Display subject-wise marks.
-- Display total and average marks.
-- Display the assigned grade.
+**Technical constraints:**
 
-### Input Validation
-- Validate student details.
-- Ensure marks are within the permitted range.
-- Prevent invalid input.
-- Handle invalid user entries appropriately.
+- Language: Java 17
+- Application type: Console-based
+- Programming approach: Object-Oriented Programming
+- Data storage: In-memory
+- No database or external frameworks.
 
-## 5. Technologies and Concepts
+---
 
-- Java 17
-- Core Java
-- Object-Oriented Programming
-- Classes and Objects
-- Encapsulation
-- Methods and Constructors
-- Conditional Statements
-- Loops
-- Collections
-- Exception Handling
-- Scanner for console input
+## 2. Prompting Workflow
 
-## 6. Evaluation Criteria
+The experiment contains five prompt stages.
 
-The experiment will be evaluated using the following criteria:
+### Prompt 1 – Direct Prompting
 
-| Criteria | Description |
+Generate an initial solution using a straightforward prompt.
+
+**Purpose:** Establish a baseline response.
+
+### Prompt 2 – Multiple Independent Solutions
+
+Ask the AI to generate multiple independent approaches to the same problem.
+
+**Purpose:** Explore different possible class designs and implementation strategies.
+
+### Prompt 3 – Independent Evaluation
+
+Evaluate each proposed approach against the same requirements and evaluation criteria.
+
+**Purpose:** Identify strengths, weaknesses and technical issues in each solution.
+
+### Prompt 4 – Self-Consistency Analysis
+
+Compare the independent solutions and their evaluations.
+
+**Purpose:** Identify decisions that are consistently supported, investigate disagreements and select a suitable approach.
+
+### Prompt 5 – Final Solution Generation
+
+Generate the final implementation using the selected approach and documented improvements.
+
+**Purpose:** Produce a solution informed by the comparison and evaluation process.
+
+---
+
+## 3. Experiment Workflow
+
+```mermaid
+flowchart TD
+    A["Prompt 1: Direct Prompting"] --> B["Initial Solution"]
+    B --> C["Prompt 2: Multiple Independent Solutions"]
+    C --> D["Alternative Solutions"]
+    D --> E["Prompt 3: Independent Evaluation"]
+    E --> F["Strengths and Weaknesses"]
+    F --> G["Prompt 4: Self-Consistency Analysis"]
+    G --> H["Compare Agreements and Differences"]
+    H --> I["Select Suitable Approach"]
+    I --> J["Prompt 5: Final Solution"]
+    J --> K["Final Implementation"]
+    K --> L["Final Experiment Evaluation"]
+```
+
+---
+
+## 4. Evaluation Criteria
+
+Each prompt response will be evaluated using five criteria.
+
+| Evaluation criterion | What it measures |
 |---|---|
-| Correctness | Whether the generated solutions produce correct results. |
-| Consistency | Whether independent responses share common design decisions. |
-| Class Design | Whether the classes and responsibilities are properly organized. |
-| Requirement Coverage | Whether all functional requirements are implemented. |
-| Input Validation | Whether invalid inputs are handled correctly. |
-| Code Quality | Whether the implementation follows clean coding practices. |
-| Practical Usefulness | Whether comparing responses helps identify improvements. |
+| Clarity | Whether the response is understandable and unambiguous. |
+| Completeness | Whether the requested requirements are covered. |
+| Relevance | Whether the response stays focused on the task. |
+| Organization | Whether the response is logically structured. |
+| Practical usefulness | Whether the response can be applied effectively. |
 
-## 7. Project Folder Structure
+Each criterion receives a score out of 5.
+
+**Maximum score per prompt: 25**
+
+The final evaluation will compare all five prompt responses.
+
+---
+
+## 5. Important Concepts to Observe
+
+During this experiment, pay attention to:
+
+1. Whether independently generated solutions recommend similar designs.
+2. Which design decisions appear consistently across responses.
+3. Where the solutions disagree.
+4. Whether agreement actually indicates correctness.
+5. Whether the selected approach satisfies the original requirements.
+6. Whether the final implementation improves upon the initial response.
+
+**Important:** Agreement between AI responses does not guarantee correctness. Every important design decision and implementation must still be evaluated against requirements and verified.
+
+---
+
+## 6. Project Structure
 
 ```text
 05-self-consistency-prompting/
@@ -91,17 +134,15 @@ The experiment will be evaluated using the following criteria:
 └── final-experiment-evaluation.md
 ```
 
-## 8. Expected Learning Outcomes
+---
 
-After completing this experiment, the learner should be able to:
+## 7. Completion Checklist
 
-1. Understand Self-Consistency Prompting.
-2. Generate multiple independent AI solutions.
-3. Compare different programming approaches.
-4. Identify common and reliable implementation decisions.
-5. Evaluate AI-generated code against requirements.
-6. Develop a final solution using the insights obtained from comparison.
-
-## 9. Conclusion
-
-This experiment demonstrates how Self-Consistency Prompting can be used to evaluate multiple independently generated solutions to the same programming problem. By comparing their approaches and identifying reliable design decisions, the experiment aims to improve confidence in the final Java implementation.
+- [ ] Execute Prompt 1 and document the initial solution.
+- [ ] Execute Prompt 2 and collect independent solutions.
+- [ ] Execute Prompt 3 and evaluate the alternatives.
+- [ ] Execute Prompt 4 and analyse consistency.
+- [ ] Execute Prompt 5 and generate the final solution.
+- [ ] Compare all five prompt responses.
+- [ ] Document strengths, weaknesses and evaluation scores.
+- [ ] Record actual compilation and testing results, if performed.
